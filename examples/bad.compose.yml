@@ -1,0 +1,18 @@
+services:
+  app:
+    image: example/app:latest
+    privileged: true
+    user: root
+    network_mode: host
+    ports:
+      - "80:80"
+      - "22:22"
+    environment:
+      API_TOKEN: super-secret-token
+    volumes:
+      - "/:/host:rw"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+  db:
+    image: postgres
+    environment:
+      POSTGRES_PASSWORD: password123
